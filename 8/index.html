@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXIS — Éditions Numériques, Livres PDF &amp; Systèmes</title>
+  <meta name="description" content="Livres numériques PDF, cahiers stratégiques, templates Notion et kits UI professionnels. Paiement sécurisé PayPal et livraison immédiate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+  <canvas id="velvetCanvas" class="velvet-canvas" aria-hidden="true"></canvas>
+
+  <!-- Micro Bar -->
+  <div class="micro-bar">
+    <div class="container micro-inner">
+      <a href="../" class="hub-back" data-i18n="back_hub">← 01 / 02 / 03 / 04 / 05 / 06 / 07 / 08</a>
+      <span data-i18n="top_notice">Livraison instantanée par e-mail • Code privilège <strong>NEXIS20</strong> (-20 %)</span>
+      <button type="button" class="cur-btn" id="currencyToggle"><span id="currencyLabel">EUR €</span></button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">NEXIS</a>
+
+      <nav class="nav-center" aria-label="Navigation">
+        <a href="#catalog" data-i18n="nav_editions">ÉDITIONS</a>
+        <a href="#explorer" data-i18n="nav_explorer">APERÇU EN DIRECT</a>
+        <a href="#reviews" data-i18n="nav_reviews">AVIS</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="icon-btn" id="toggleSearchBtn" aria-label="Rechercher">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+        </div>
+
+        <button type="button" class="cart-icon-btn" id="openCartBtn" aria-label="Panier">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <div class="container">
+        <input type="search" id="searchInput" placeholder="Rechercher un livre PDF, cahier, template, kit UI..." data-i18n-placeholder="search_ph" />
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Cinematic Photography Hero with Mouse Parallax & Floating UI -->
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="gold-eyebrow" data-i18n="hero_kicker">MAISON D'ÉDITION NUMÉRIQUE</span>
+          <h1 class="hero-title" data-i18n="hero_title">
+            Le Savoir<br/>En Parfait<br/><em>Équilibre.</em>
+          </h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Livres numériques PDF, cahiers stratégiques, systèmes Notion et kits UI conçus avec rigueur. Paiement sécurisé par PayPal et accès immédiat à vos fichiers.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalog" class="hero-cta-box" data-i18n="hero_cta">
+              <span>EXPLORER LA COLLECTION</span>
+              <span>→</span>
+            </a>
+            <a href="#explorer" class="hero-text-link" data-i18n="hero_cta_2">Tester un aperçu interactif</a>
+          </div>
+
+          <div class="hero-trust">
+            <span class="stars">★★★★★</span>
+            <span data-i18n="hero_proof"><strong>4,9 / 5</strong> — Plus de 3 400 lecteurs &amp; studios équipés</span>
+          </div>
+        </div>
+
+        <!-- Studio Photography Stage with Parallax Floating Chips & Rail -->
+        <div class="hero-stage-wrap">
+          <div class="studio-stage" id="studioStage">
+            <img src="assets/hero-nexis.jpg" alt="NEXIS Éditions" class="studio-photo" id="heroPhoto" />
+            <div class="studio-vignette" aria-hidden="true"></div>
+
+            <!-- Floating Frosted Glass Chips with Mouse Parallax -->
+            <div class="float-chip chip-top" id="parallaxChip1">
+              <span class="dot-live"></span>
+              <span id="heroTopChipText" data-i18n="chip_1">PDF HD • 180 PAGES</span>
+            </div>
+
+            <div class="float-chip chip-mid" id="parallaxChip2">
+              <span data-i18n="chip_2">PayPal &amp; Carte • Réception &lt; 3s</span>
+            </div>
+
+            <div class="studio-caption">
+              <div>
+                <span class="exhibit-tag" id="heroExhibitTag">ÉDITION 01 • PDF + TEMPLATES + UI</span>
+                <h2 id="heroExhibitTitle">L'Architecture Digitale</h2>
+              </div>
+              <div class="exhibit-buy">
+                <strong id="heroExhibitPrice">69 €</strong>
+                <button type="button" class="btn-gold" id="heroBuyBtn" data-i18n="btn_acquire">Acquérir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="vertical-rail" aria-label="Sélecteur d'édition">
+            <button type="button" class="rail-num active" data-exhibit="0">01</button>
+            <button type="button" class="rail-num" data-exhibit="1">02</button>
+            <button type="button" class="rail-num" data-exhibit="2">03</button>
+            <div class="rail-track"><span class="rail-dot" id="railDot"></span></div>
+            <a href="#catalog" class="rail-discover" data-i18n="rail_discover">Découvrir</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Value Strip -->
+    <section class="steps-strip">
+      <div class="container steps-grid">
+        <div class="step-item">
+          <span class="step-num">01</span>
+          <div>
+            <h3 data-i18n="s1_t">Aperçu avant achat</h3>
+            <p data-i18n="s1_d">Consultez le sommaire, les fichiers inclus et testez un extrait réel.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num">02</span>
+          <div>
+            <h3 data-i18n="s2_t">Règlement PayPal sécurisé</h3>
+            <p data-i18n="s2_d">Payez en EUR ou USD via PayPal ou carte Visa/Mastercard sans compte.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num">03</span>
+          <div>
+            <h3 data-i18n="s3_t">Livraison &amp; Licence PDF</h3>
+            <p data-i18n="s3_d">Lien chiffré immédiat à l'écran et par e-mail avec protection nominative.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Digital Product Explorer (Our Engineering Showcase) -->
+    <section class="explorer-section" id="explorer">
+      <div class="container">
+        <div class="explorer-shell reveal-up">
+          <div class="explorer-left">
+            <span class="gold-eyebrow" data-i18n="exp_eyebrow">INSPECTEUR INTERACTIF</span>
+            <h2 class="section-title" data-i18n="exp_title">Explorez la qualité de chaque format avant d'acheter</h2>
+            <p class="explorer-desc" data-i18n="exp_desc">
+              Basculez entre nos trois familles de produits numériques pour tester la mise en page PDF, les systèmes Notion et les kits d'interface.
+            </p>
+
+            <div class="exp-tabs" id="explorerTabs">
+              <button type="button" class="exp-tab active" data-mode="pdf" data-i18n="exp_t1">01. Livre &amp; Extrait PDF</button>
+              <button type="button" class="exp-tab" data-mode="notion" data-i18n="exp_t2">02. Système Notion &amp; Finance</button>
+              <button type="button" class="exp-tab" data-mode="ui" data-i18n="exp_t3">03. UI Kit &amp; Composants</button>
+            </div>
+          </div>
+
+          <div class="explorer-right" id="explorerStage">
+            <!-- Rendered interactively via app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="catalog-head reveal-up">
+          <div>
+            <span class="gold-eyebrow" data-i18n="cat_eyebrow">COLLECTION COMPLÈTE</span>
+            <h2 class="section-title" data-i18n="cat_title">Livres PDF, Cahiers &amp; Ressources</h2>
+          </div>
+
+          <div class="filter-bar" id="filterBar">
+            <button type="button" class="filter-tab active" data-filter="all" data-i18n="f_all">Tout</button>
+            <button type="button" class="filter-tab" data-filter="pdf" data-i18n="f_pdf">Livres PDF</button>
+            <button type="button" class="filter-tab" data-filter="workbooks" data-i18n="f_workbooks">Cahiers Pro</button>
+            <button type="button" class="filter-tab" data-filter="templates" data-i18n="f_templates">Templates</button>
+            <button type="button" class="filter-tab" data-filter="code" data-i18n="f_code">UI &amp; Code</button>
+            <button type="button" class="filter-tab" data-filter="audio" data-i18n="f_audio">Audio &amp; LUTs</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="reviews-head reveal-up">
+          <span class="gold-eyebrow" data-i18n="rev_eyebrow">RETOURS VÉRIFIÉS</span>
+          <h2 class="section-title" data-i18n="rev_title">Ils utilisent nos éditions au quotidien</h2>
+        </div>
+
+        <div class="reviews-grid reveal-up">
+          <blockquote class="review-card">
+            <div class="stars">★★★★★</div>
+            <p data-i18n="r1_txt">« La structure du manuel PDF et les checklists m'ont évité des semaines d'erreurs. Reçu dans la seconde après paiement PayPal. »</p>
+            <div class="review-author">
+              <strong>Karim B.</strong>
+              <span data-i18n="r1_role">Consultant indépendant</span>
+            </div>
+          </blockquote>
+          <blockquote class="review-card">
+            <div class="stars">★★★★★</div>
+            <p data-i18n="r2_txt">« Les tableaux Notion et le recueil de CGV sont d'une clarté remarquable. On sent le travail éditorial derrière chaque page. »</p>
+            <div class="review-author">
+              <strong>Amel S.</strong>
+              <span data-i18n="r2_role">Fondatrice de studio</span>
+            </div>
+          </blockquote>
+          <blockquote class="review-card">
+            <div class="stars">★★★★★</div>
+            <p data-i18n="r3_txt">« Le coffret complet rassemble tout ce dont un créateur numérique a besoin. Design impeccable et téléchargement immédiat. »</p>
+            <div class="review-author">
+              <strong>Yacine M.</strong>
+              <span data-i18n="r3_role">Directeur produit</span>
+            </div>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-layout reveal-up">
+        <div>
+          <span class="gold-eyebrow">FAQ</span>
+          <h2 class="section-title" data-i18n="faq_title">Questions fréquentes</h2>
+          <p class="faq-note" data-i18n="faq_note">Réponses rapides sur les formats PDF, la livraison automatique et le paiement PayPal.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="fq1">Comment recevoir mes fichiers après le paiement ?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer"><p data-i18n="fa1">Le lien de téléchargement sécurisé apparaît immédiatement à l'écran dès confirmation PayPal et un double vous est envoyé par e-mail.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="fq2">Puis-je payer par carte Visa/Mastercard sans compte PayPal ?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer"><p data-i18n="fa2">Oui, PayPal autorise le paiement direct par carte bancaire en mode invité sans inscription préalable.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="fq3">Comment les fichiers PDF sont-ils protégés ?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer"><p data-i18n="fa3">Chaque lien expire après 48h (3 téléchargements max) et porte un marquage nominatif au nom et à l'e-mail de l'acheteur.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="brand" style="font-size:1.15rem;">NEXIS</span>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openLegalBtn" data-i18n="legal_link">CGV &amp; Confidentialité</button>
+        <span>•</span>
+        <a href="https://nexiscode.online/" target="_blank" rel="noopener">nexiscode.online</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer & Modals -->
+  <div class="drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 data-i18n="cart_title">Votre sélection</h3>
+      <button type="button" class="cur-btn" id="closeCartBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-foot" id="cartFooter">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Code privilège (NEXIS20)" data-i18n-placeholder="promo_ph" />
+        <button type="button" class="btn-outline-sm" id="applyPromoBtn" data-i18n="promo_apply">OK</button>
+      </div>
+      <div class="promo-fb" id="promoFeedback"></div>
+      <div class="sum-row"><span data-i18n="subtotal">Sous-total</span><span id="cartSubtotal">0 €</span></div>
+      <div class="sum-row disc" id="discountRow" hidden><span data-i18n="discount">Remise NEXIS20</span><span id="cartDiscount">-0 €</span></div>
+      <div class="sum-row tot"><span data-i18n="total">Total</span><strong id="cartTotal">0 €</strong></div>
+      <button type="button" class="btn-paypal" id="proceedCheckoutBtn">
+        <span class="pp-mark"><span>Pay</span><span>Pal</span></span>
+        <span data-i18n="checkout_btn">Finaliser l'achat</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="previewModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="previewModal">✕</button>
+      <div id="previewModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="checkoutModal">✕</button>
+      <div id="checkoutModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="legalModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="legalModal">✕</button>
+      <h3 style="font-family:var(--font-serif);font-size:1.5rem;margin-bottom:10px;" data-i18n="legal_link">CGV &amp; Confidentialité</h3>
+      <p style="color:var(--muted);font-size:0.9rem;line-height:1.65;" data-i18n="legal_body">
+        Les livres PDF, templates et ressources numériques sont livrés par lien sécurisé immédiatement après validation PayPal.
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

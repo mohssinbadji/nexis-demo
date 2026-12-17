@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXIS — Collection Privée &amp; Dossiers PDF</title>
+  <meta name="description" content="Dossiers stratégiques PDF, cadres juridiques et manuels exécutifs à téléchargement immédiat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <a href="../" class="hub-link" data-i18n="back_hub">← 01 / 02 / 03</a>
+      <span data-i18n="top_notice">Éditions PDF Haute Définition • -20 % avec le code <strong>NEXIS20</strong></span>
+      <button type="button" class="top-cur-btn" id="currencyToggle"><span id="currencyLabel">EUR €</span></button>
+    </div>
+  </div>
+
+  <!-- Centered Crest Navigation -->
+  <header class="navbar">
+    <div class="container nav-grid">
+      <nav class="nav-left" aria-label="Navigation">
+        <a href="#spotlight" data-i18n="nav_featured">Édition Vedette</a>
+        <a href="#catalog" data-i18n="nav_catalog">Collection</a>
+        <a href="#manifesto" data-i18n="nav_faq">Garanties &amp; FAQ</a>
+      </nav>
+
+      <a href="#top" class="brand-center">
+        <span class="brand-text">NEXIS</span>
+        <span class="brand-sub" data-i18n="brand_sub">COLLECTION PRIVÉE</span>
+      </a>
+
+      <div class="nav-right">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+        </div>
+        <button type="button" class="cart-btn" id="openCartBtn">
+          <span data-i18n="nav_cart">Sélection</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Centered Editorial Runway Hero -->
+    <section class="runway-hero">
+      <div class="container runway-inner">
+        <span class="bronze-eyebrow" data-i18n="hero_eyebrow">TIRAGES NUMÉRIQUES • 2026</span>
+        <h1 class="runway-title" data-i18n="hero_title">Savoir exécutif, édité en <em>PDF</em> de référence.</h1>
+        <div class="gold-divider"></div>
+        <p class="runway-desc" data-i18n="hero_desc">
+          Dossiers stratégiques, cadres juridiques et manuels d'exécution pour dirigeants et indépendants. Paiement PayPal vérifié et accès immédiat.
+        </p>
+        <div class="runway-actions">
+          <a href="#catalog" class="btn btn-bronze" data-i18n="hero_cta_1">Découvrir les dossiers</a>
+          <button type="button" class="btn btn-ghost" id="heroPreviewBtn" data-i18n="hero_cta_2">Consulter l'intégrale</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Collector Spotlight (#06 Flagship) -->
+    <section class="spotlight-section" id="spotlight">
+      <div class="container">
+        <div class="spotlight-card tilt-card" data-tilt data-tilt-max="4">
+          <div class="spotlight-stage">
+            <div class="collector-folio">
+              <div class="folio-inner-border">
+                <span class="folio-kicker">NEXIS PRIVÉ • N°06</span>
+                <div>
+                  <h2 data-i18n="hero_book_title">Maîtrise &amp; Architecture Digitale</h2>
+                  <span class="gold-line"></span>
+                  <p data-i18n="hero_book_sub">Édition intégrale • 180 pages</p>
+                </div>
+                <div class="folio-foot">
+                  <span data-i18n="hero_book_pages">ÉDITION 2026</span>
+                  <span>PDF HD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-copy">
+            <span class="bronze-eyebrow" data-i18n="spot_kicker">COFFRET INTÉGRAL</span>
+            <h2 class="spot-title" data-i18n="spot_title">L'intégralité des 5 dossiers PDF et 50 gabarits exécutifs.</h2>
+            <p class="spot-desc" data-i18n="spot_desc">
+              Conçu comme un ouvrage de référence complet : méthodologie de vente digitale, modèles de contrats et conformité PayPal réunis dans un téléchargement sécurisé.
+            </p>
+            <ul class="spot-list">
+              <li data-i18n="spot_l1">• 180 pages PDF haute définition + 50 modèles Notion</li>
+              <li data-i18n="spot_l2">• Livraison instantanée et lien chiffré par e-mail</li>
+              <li data-i18n="spot_l3">• Rééditions futures incluses sans frais</li>
+            </ul>
+            <div class="spot-footer">
+              <div class="price-pair">
+                <strong data-price-eur="49">49 €</strong>
+                <span class="strike" data-price-eur="79">79 €</span>
+              </div>
+              <button type="button" class="btn btn-bronze" id="heroBuyBtn" data-i18n="btn_acquire">Acquérir l'intégrale</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Gallery Collection -->
+    <section class="gallery-section" id="catalog">
+      <div class="container">
+        <div class="gallery-header">
+          <div>
+            <span class="bronze-eyebrow" data-i18n="cat_eyebrow">ARCHIVES &amp; ÉDITIONS</span>
+            <h2 class="section-title" data-i18n="cat_title">Dossiers disponibles</h2>
+          </div>
+          <div class="gallery-controls">
+            <div class="filter-tabs" id="filterBar">
+              <button type="button" class="tab-btn active" data-filter="all" data-i18n="f_all">Tout</button>
+              <button type="button" class="tab-btn" data-filter="pdf" data-i18n="f_pdf">Dossiers</button>
+              <button type="button" class="tab-btn" data-filter="templates" data-i18n="f_kits">Systèmes</button>
+              <button type="button" class="tab-btn" data-filter="bundle" data-i18n="f_pack">Intégrale</button>
+            </div>
+            <input type="search" class="search-input" id="searchInput" placeholder="Rechercher..." data-i18n-placeholder="search_ph" />
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2-Column Manifesto & FAQ Side-by-Side -->
+    <section class="manifesto-section" id="manifesto">
+      <div class="container manifesto-grid">
+        <div class="manifesto-col">
+          <span class="bronze-eyebrow" data-i18n="man_kicker">ENGAGEMENTS</span>
+          <h2 class="section-title" data-i18n="man_title">Exigence éditoriale &amp; protection.</h2>
+          <div class="manifesto-items">
+            <div class="m-item">
+              <span>I.</span>
+              <div>
+                <h3 data-i18n="p1_t">Accès immédiat</h3>
+                <p data-i18n="p1_d">Téléchargement instantané dès validation PayPal et copie e-mail.</p>
+              </div>
+            </div>
+            <div class="m-item">
+              <span>II.</span>
+              <div>
+                <h3 data-i18n="p2_t">Licence nominative</h3>
+                <p data-i18n="p2_d">Liens chiffrés et identification personnelle sur chaque exemplaire.</p>
+              </div>
+            </div>
+            <div class="m-item">
+              <span>III.</span>
+              <div>
+                <h3 data-i18n="p3_t">Paiement PayPal</h3>
+                <p data-i18n="p3_d">Règlement sécurisé en EUR ou USD via PayPal et cartes bancaires.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-col">
+          <span class="bronze-eyebrow">FAQ</span>
+          <h2 class="section-title" data-i18n="faq_title">Questions fréquentes</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="fq1">Comment accéder à mes fichiers après le règlement ?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-a"><p data-i18n="fa1">Le téléchargement s'ouvre immédiatement après confirmation PayPal et un lien personnel vous est envoyé par e-mail.</p></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="fq2">Le paiement par carte bancaire est-il accepté ?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-a"><p data-i18n="fa2">Oui, PayPal permet de régler par Visa ou Mastercard sans posséder de compte PayPal.</p></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="fq3">Puis-je lire les PDF sur mobile et tablette ?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-a"><p data-i18n="fa3">Oui, tous les fichiers sont optimisés en PDF haute définition pour ordinateur, tablette et téléphone.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="brand-text" style="font-size:1.1rem;">NEXIS <span class="brand-sub" data-i18n="brand_sub">COLLECTION PRIVÉE</span></span>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openLegalBtn" data-i18n="legal_link">Conditions &amp; Confidentialité</button>
+        <span>•</span>
+        <a href="https://nexiscode.online/" target="_blank" rel="noopener">nexiscode.online</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer & Modals -->
+  <div class="drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 data-i18n="cart_title">Votre sélection</h3>
+      <button type="button" class="ctrl-btn" id="closeCartBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-foot" id="cartFooter">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Code privilège (NEXIS20)" data-i18n-placeholder="promo_ph" />
+        <button type="button" class="btn btn-ghost btn-sm" id="applyPromoBtn" data-i18n="promo_apply">Appliquer</button>
+      </div>
+      <div class="promo-fb" id="promoFeedback"></div>
+      <div class="sum-row"><span data-i18n="subtotal">Sous-total</span><span id="cartSubtotal">0 €</span></div>
+      <div class="sum-row disc" id="discountRow" hidden><span data-i18n="discount">Remise NEXIS20</span><span id="cartDiscount">-0 €</span></div>
+      <div class="sum-row tot"><span data-i18n="total">Total</span><strong id="cartTotal">0 €</strong></div>
+      <button type="button" class="btn btn-paypal" id="proceedCheckoutBtn">
+        <span class="pp-mark"><span>Pay</span><span>Pal</span></span>
+        <span data-i18n="checkout_btn">Finaliser l'achat</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="previewModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="previewModal">✕</button>
+      <div id="previewModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="checkoutModal">✕</button>
+      <div id="checkoutModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="legalModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="legalModal">✕</button>
+      <h3 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:10px;" data-i18n="legal_link">Conditions &amp; Confidentialité</h3>
+      <p style="color:var(--muted);font-size:0.9rem;line-height:1.65;" data-i18n="legal_body">
+        Les dossiers PDF sont délivrés instantanément après confirmation du paiement PayPal. Chaque exemplaire fait l'objet d'une licence strictement personnelle.
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

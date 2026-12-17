@@ -137,7 +137,7 @@ const PRODUCTS = [
 
 const I18N = {
   fr: {
-    back_hub: '← 01 / 02 / 03 / 04 / 05 / 06 / 07 / 08',
+    back_hub: '← NEXIS',
     top_notice: 'Livraison numérique instantanée • Code <strong>NEXIS20</strong> (-20 %)',
     nav_notes: 'ÉDITIONS',
     nav_collection: 'COLLECTION',
@@ -217,7 +217,7 @@ const I18N = {
     download: 'Télécharger le reçu & accès (.pdf)'
   },
   en: {
-    back_hub: '← 01 / 02 / 03 / 04 / 05 / 06 / 07 / 08',
+    back_hub: '← NEXIS',
     top_notice: 'Instant digital delivery • Code <strong>NEXIS20</strong> (-20%)',
     nav_notes: 'EDITIONS',
     nav_collection: 'COLLECTION',
@@ -297,7 +297,7 @@ const I18N = {
     download: 'Download receipt & access (.pdf)'
   },
   ar: {
-    back_hub: '← 01 / 02 / 03 / 04 / 05 / 06 / 07 / 08',
+    back_hub: '← الرئيسية',
     top_notice: 'تسليم رقمي فوري • كود الخصم <strong>NEXIS20</strong> (-20%)',
     nav_notes: 'الإصدارات',
     nav_collection: 'المجموعة',

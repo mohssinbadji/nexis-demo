@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXIS — Éditions Interactives &amp; Manuels PDF</title>
+  <meta name="description" content="Manuels numériques PDF, architectures documentaires et ressources professionnelles à téléchargement instantané." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Reading Progress Line -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Domain-Relevant Kinetic Canvas Background (Floating Blueprint Pages & Drafting Grid) -->
+  <canvas id="editorialCanvas" class="editorial-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Top Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <a href="../" class="hub-link" data-i18n="back_hub">← 01 / 02 / 03 / 04</a>
+      <span data-i18n="top_notice">Éditions PDF Haute Définition • -20 % avec le code <strong>NEXIS20</strong></span>
+      <button type="button" class="top-cur-btn" id="currencyToggle"><span id="currencyLabel">EUR €</span></button>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Architectural Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </span>
+        <span class="brand-name">NEXIS <span class="brand-sub" data-i18n="brand_sub">ATELIER</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#catalog" data-i18n="nav_catalog">Catalogue</a>
+        <a href="#reader-lab" data-i18n="nav_reader">Aperçu en direct</a>
+        <a href="#faq" data-i18n="nav_faq">Questions</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+        </div>
+        <button type="button" class="cart-btn" id="openCartBtn">
+          <span data-i18n="nav_cart">Panier</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero with Interactive 3D Layered PDF Stack -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-up">
+          <span class="copper-eyebrow" data-i18n="hero_eyebrow">ÉDITIONS NUMÉRIQUES • ARCHITECTURE PDF</span>
+          <h1 class="hero-title" data-i18n="hero_title">Vos guides <em>PDF</em> édités comme des objets de précision.</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Manuels techniques, systèmes d'organisation et dossiers juridiques prêts à l'usage. Règlement sécurisé par PayPal et livraison automatique avec licence nominative.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-copper magnetic-btn" data-i18n="hero_cta_1">Explorer les éditions</a>
+            <a href="#reader-lab" class="btn btn-outline magnetic-btn" data-i18n="hero_cta_2">Feuilleter un extrait</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>3 400+</strong>
+              <span data-i18n="st_1">Lecteurs équipés</span>
+            </div>
+            <div class="stat">
+              <strong>PDF HD</strong>
+              <span data-i18n="st_2">Mise en page vectorielle</span>
+            </div>
+            <div class="stat">
+              <strong>PayPal</strong>
+              <span data-i18n="st_3">Livraison &lt; 3 secondes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Multi-Layer Separating PDF Stack -->
+        <div class="hero-stage reveal-up">
+          <div class="stack-card tilt-card" data-tilt data-tilt-max="10">
+            <div class="tilt-sheen"></div>
+            <div class="stack-header">
+              <span class="stack-code">SPEC. NX-06</span>
+              <span class="teal-badge" data-i18n="hero_badge">ÉDITION INTÉGRALE</span>
+            </div>
+
+            <div class="pdf-stack-viewport">
+              <div class="pdf-layer layer-back">
+                <span>LICENCE • WATERMARK</span>
+                <div class="layer-lines"><i></i><i></i></div>
+              </div>
+              <div class="pdf-layer layer-mid">
+                <span>SOMMAIRE • 180 P.</span>
+                <div class="layer-lines"><i></i><i></i><i></i></div>
+              </div>
+              <div class="pdf-layer layer-front">
+                <div class="front-top">
+                  <span>NEXIS ATELIER</span>
+                  <span>2026</span>
+                </div>
+                <div class="front-title">
+                  <h2 data-i18n="hero_book_title">L'Architecture du Travail Digital</h2>
+                  <p data-i18n="hero_book_sub">5 Manuels PDF + 50 Modèles</p>
+                </div>
+                <div class="front-bottom">
+                  <span data-i18n="hero_book_pages">FORMAT VECTORIEL</span>
+                  <span>PDF</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-footer">
+              <div>
+                <div class="price-row">
+                  <strong data-price-eur="49">49 €</strong>
+                  <span class="strike" data-price-eur="79">79 €</span>
+                </div>
+                <small data-i18n="hero_note">Envoi instantané par e-mail</small>
+              </div>
+              <button type="button" class="btn btn-copper btn-sm" id="heroBuyBtn" data-i18n="btn_acquire">Commander</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live PDF Page Flipper / Watermark Inspector -->
+    <section class="reader-lab" id="reader-lab">
+      <div class="container">
+        <div class="lab-box reveal-up">
+          <div class="lab-controls">
+            <span class="copper-eyebrow" data-i18n="lab_eyebrow">EXTRAIT INTERACTIF</span>
+            <h2 class="section-title" data-i18n="lab_title">Feuilletez les pages avant d'acheter</h2>
+            <p class="lab-desc" data-i18n="lab_desc">
+              Chaque PDF est structuré pour une lecture confortable et protégé par un marquage discret au nom de l'acheteur.
+            </p>
+
+            <div class="page-tabs" id="pageTabs">
+              <button type="button" class="page-tab active" data-page="0" data-i18n="pg_1">01. Couverture</button>
+              <button type="button" class="page-tab" data-page="1" data-i18n="pg_2">02. Sommaire</button>
+              <button type="button" class="page-tab" data-page="2" data-i18n="pg_3">03. Extrait &amp; Licence</button>
+            </div>
+
+            <div class="watermark-input-wrap">
+              <label for="liveWatermarkInput" data-i18n="wm_label">Simuler votre nom sur la licence du PDF :</label>
+              <input type="text" id="liveWatermarkInput" value="Karim Mansouri — client@exemple.com" maxlength="46" />
+            </div>
+          </div>
+
+          <div class="lab-viewport">
+            <div class="paper-sheet" id="paperSheet">
+              <!-- Populated dynamically with page flip animation -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="catalog-top reveal-up">
+          <div>
+            <span class="copper-eyebrow" data-i18n="cat_eyebrow">COLLECTION COMPLÈTE</span>
+            <h2 class="section-title" data-i18n="cat_title">Publications &amp; Kits PDF</h2>
+          </div>
+
+          <div class="catalog-tools">
+            <div class="filter-group" id="filterBar">
+              <button type="button" class="filter-btn active" data-filter="all" data-i18n="f_all">Tous</button>
+              <button type="button" class="filter-btn" data-filter="pdf" data-i18n="f_pdf">Manuels PDF</button>
+              <button type="button" class="filter-btn" data-filter="templates" data-i18n="f_kits">Systèmes</button>
+              <button type="button" class="filter-btn" data-filter="bundle" data-i18n="f_pack">Coffrets</button>
+            </div>
+            <input type="search" class="search-input" id="searchInput" placeholder="Rechercher..." data-i18n-placeholder="search_ph" />
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container faq-wrap reveal-up">
+        <span class="copper-eyebrow">FAQ</span>
+        <h2 class="section-title" data-i18n="faq_title">Questions fréquentes</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="fq1">Comment fonctionne la livraison après paiement PayPal ?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="fa1">Le bouton de téléchargement apparaît immédiatement à l'écran dès confirmation du paiement et une copie du lien sécurisé est envoyée par e-mail.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="fq2">Puis-je payer par carte Visa/Mastercard sans compte PayPal ?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="fa2">Oui, PayPal propose le règlement par carte bancaire en mode invité sans inscription obligatoire.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="fq3">Les fichiers sont-ils protégés contre le partage illicite ?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="fa3">Oui, les liens sont temporisés et chaque PDF peut intégrer automatiquement la mention nominative de l'acheteur.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="brand-name" style="font-size:1.05rem;">NEXIS <span class="brand-sub" data-i18n="brand_sub">ATELIER</span></span>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openLegalBtn" data-i18n="legal_link">CGV &amp; Confidentialité</button>
+        <span>•</span>
+        <a href="https://nexiscode.online/" target="_blank" rel="noopener">nexiscode.online</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer & Modals -->
+  <div class="drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 data-i18n="cart_title">Votre panier</h3>
+      <button type="button" class="ctrl-btn" id="closeCartBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-foot" id="cartFooter">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Code promo (NEXIS20)" data-i18n-placeholder="promo_ph" />
+        <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn" data-i18n="promo_apply">OK</button>
+      </div>
+      <div class="promo-fb" id="promoFeedback"></div>
+      <div class="sum-row"><span data-i18n="subtotal">Sous-total</span><span id="cartSubtotal">0 €</span></div>
+      <div class="sum-row disc" id="discountRow" hidden><span data-i18n="discount">Remise NEXIS20</span><span id="cartDiscount">-0 €</span></div>
+      <div class="sum-row tot"><span data-i18n="total">Total</span><strong id="cartTotal">0 €</strong></div>
+      <button type="button" class="btn btn-paypal" id="proceedCheckoutBtn">
+        <span class="pp-mark"><span>Pay</span><span>Pal</span></span>
+        <span data-i18n="checkout_btn">Payer la commande</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="previewModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="previewModal">✕</button>
+      <div id="previewModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="checkoutModal">✕</button>
+      <div id="checkoutModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="legalModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="legalModal">✕</button>
+      <h3 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:10px;" data-i18n="legal_link">CGV &amp; Confidentialité</h3>
+      <p style="color:var(--muted);font-size:0.9rem;line-height:1.65;" data-i18n="legal_body">
+        Les fichiers PDF sont délivrés instantanément après confirmation PayPal. Chaque exemplaire porte une licence strictement personnelle.
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

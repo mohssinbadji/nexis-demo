@@ -1,7 +1,7 @@
 /* ============================================================
-   NEXIS 07 — Expressive Real-Time WebGL 3D Hero (Three.js)
-   Curved Printed PDF Pages + Sculptural Open Book + Template Stack
-   Zero video elements — 100% focused on PDFs, Books & Templates
+   NEXIS 07 — Expressive Real-Time 3D Digital Products Stage
+   Pure Digital Products (PDF Books, Templates, Notion & UI Kits)
+   Zero Video References • Realistic Bevelled Geometry & Textures
    ============================================================ */
 
 (function () {
@@ -10,10 +10,9 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Scene, Camera & Renderer
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
-  camera.position.set(0, 0.35, 6.5);
+  camera.position.set(0, 0.18, 6.6);
 
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -33,496 +32,497 @@
   window.addEventListener('resize', resize);
   resize();
 
-  // Studio Lighting (Warm Chiaroscuro Photography Lighting)
-  scene.add(new THREE.AmbientLight(0xf4efe6, 0.52));
+  // Studio Lighting (Warm Champagne Key, Amber Rim, Soft Ivory Fill)
+  scene.add(new THREE.AmbientLight(0xf4efe6, 0.58));
 
-  const keyLight = new THREE.DirectionalLight(0xffe4b3, 2.35);
-  keyLight.position.set(4.2, 5.2, 5.0);
+  const keyLight = new THREE.DirectionalLight(0xffe4b3, 2.3);
+  keyLight.position.set(4.2, 5.2, 5.5);
   scene.add(keyLight);
 
   const rimLight = new THREE.DirectionalLight(0xd4aa63, 2.5);
-  rimLight.position.set(-4.6, 2.8, -3.2);
+  rimLight.position.set(-4.8, 2.8, -3.2);
   scene.add(rimLight);
 
-  const fillLight = new THREE.DirectionalLight(0xe6dfd3, 0.65);
-  fillLight.position.set(-2.5, -1.5, 4.0);
-  scene.add(fillLight);
-
-  const coreLight = new THREE.PointLight(0xe2a03f, 3.6, 12);
-  coreLight.position.set(0, 0.15, 0.5);
+  const coreLight = new THREE.PointLight(0xe09f3e, 3.0, 12);
+  coreLight.position.set(0, 0.1, 0.6);
   scene.add(coreLight);
 
-  // Studio Floor Grounding Halo
-  function makeHaloTexture() {
+  // Procedural Linen Bump Texture for Realistic Hardcover Fabric
+  function makeLinenBump() {
     const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 512;
+    c.width = 256;
+    c.height = 256;
     const ctx = c.getContext('2d');
-    const g = ctx.createRadialGradient(256, 256, 12, 256, 256, 245);
-    g.addColorStop(0, 'rgba(212, 170, 99, 0.28)');
-    g.addColorStop(0.45, 'rgba(212, 170, 99, 0.08)');
-    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(0, 0, 256, 256);
+    for (let y = 0; y < 256; y += 2) {
+      ctx.fillStyle = y % 4 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+      ctx.fillRect(0, y, 256, 1);
+    }
+    for (let x = 0; x < 256; x += 2) {
+      ctx.fillStyle = x % 4 === 0 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+      ctx.fillRect(x, 0, 1, 256);
+    }
     const tex = new THREE.CanvasTexture(c);
-    tex.encoding = THREE.sRGBEncoding;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 4);
     return tex;
   }
 
-  const floorHalo = new THREE.Mesh(
-    new THREE.PlaneGeometry(5.6, 5.6),
-    new THREE.MeshBasicMaterial({ map: makeHaloTexture(), transparent: true, opacity: 0.9, depthWrite: false })
-  );
-  floorHalo.rotation.x = -Math.PI / 2;
-  floorHalo.position.y = -1.42;
-  scene.add(floorHalo);
+  const linenBump = makeLinenBump();
 
-  // Materials
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xd6ad65, metalness: 0.9, roughness: 0.2 });
-  const obsidianBoardMat = new THREE.MeshStandardMaterial({ color: 0x151311, metalness: 0.28, roughness: 0.44 });
-  const ivoryBoardMat = new THREE.MeshStandardMaterial({ color: 0xf2ebde, metalness: 0.08, roughness: 0.5 });
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xd4aa63,
+    metalness: 0.9,
+    roughness: 0.2
+  });
 
-  const amberGlassMat = new THREE.MeshPhysicalMaterial({
+  const amberCrystalMat = new THREE.MeshPhysicalMaterial({
     color: 0xe3a857,
     metalness: 0.08,
-    roughness: 0.08,
+    roughness: 0.07,
     clearcoat: 1.0,
     clearcoatRoughness: 0.05,
     transparent: true,
     opacity: 0.88
   });
 
-  // Procedural Textures
-  function makePageEdgeTexture() {
-    const c = document.createElement('canvas');
-    c.width = 64;
-    c.height = 256;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#e7dfd0';
-    ctx.fillRect(0, 0, 64, 256);
-    for (let x = 0; x < 64; x += 4) {
-      ctx.fillStyle = x % 8 === 0 ? 'rgba(120, 106, 86, 0.2)' : 'rgba(255, 252, 245, 0.35)';
-      ctx.fillRect(x, 0, 2, 256);
-    }
-    const tex = new THREE.CanvasTexture(c);
-    tex.encoding = THREE.sRGBEncoding;
-    return tex;
-  }
-  const pageBlockMat = new THREE.MeshStandardMaterial({ map: makePageEdgeTexture(), roughness: 0.78, metalness: 0.02 });
+  const darkLinenMat = new THREE.MeshStandardMaterial({
+    color: 0x161412,
+    metalness: 0.25,
+    roughness: 0.52,
+    bumpMap: linenBump,
+    bumpScale: 0.015
+  });
 
-  function makeBookCoverTexture(bg, fg, accent, kicker, titleLines, sub) {
+  const ivoryPaperMat = new THREE.MeshStandardMaterial({
+    color: 0xf0e8d8,
+    metalness: 0.04,
+    roughness: 0.72
+  });
+
+  // Procedural Editorial Book Cover Texture
+  function makeBookCoverTexture(bg, fg, accent, kicker, titleMain, subtitle) {
     const c = document.createElement('canvas');
     c.width = 512;
     c.height = 680;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 512, 680);
 
-    // Double editorial border
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, c.width, c.height);
+
     ctx.strokeStyle = accent;
     ctx.lineWidth = 3;
-    ctx.strokeRect(28, 28, 456, 624);
+    ctx.strokeRect(28, 28, c.width - 56, c.height - 56);
     ctx.lineWidth = 1;
-    ctx.strokeRect(40, 40, 432, 600);
+    ctx.strokeRect(40, 40, c.width - 80, c.height - 80);
 
-    // Minimalist crest mark
-    ctx.beginPath();
-    ctx.arc(256, 118, 22, 0, Math.PI * 2);
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 2;
-    ctx.stroke();
     ctx.fillStyle = accent;
-    ctx.font = '700 18px Georgia, serif';
+    ctx.font = '600 21px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('N', 256, 124);
-
-    ctx.font = '600 18px sans-serif';
-    ctx.fillText(kicker, 256, 178);
+    ctx.fillText(kicker, c.width / 2, 114);
 
     ctx.fillStyle = fg;
-    ctx.font = '600 50px Georgia, serif';
-    titleLines.forEach((line, i) => ctx.fillText(line, 256, 286 + i * 62));
+    ctx.font = '700 52px Georgia, serif';
+    titleMain.split('\n').forEach((line, i) => {
+      ctx.fillText(line, c.width / 2, 268 + i * 64);
+    });
 
     ctx.fillStyle = accent;
-    ctx.fillRect(212, 432, 88, 2.5);
+    ctx.fillRect(c.width / 2 - 42, 418, 84, 3);
 
     ctx.fillStyle = fg;
-    ctx.globalAlpha = 0.74;
-    ctx.font = '500 19px sans-serif';
-    ctx.fillText(sub, 256, 480);
+    ctx.globalAlpha = 0.78;
+    ctx.font = '500 20px sans-serif';
+    ctx.fillText(subtitle, c.width / 2, 474);
     ctx.globalAlpha = 1;
 
     ctx.fillStyle = accent;
-    ctx.font = '700 16px sans-serif';
-    ctx.fillText('EDITION 2026  •  PDF VECTORIEL', 256, 598);
+    ctx.font = '700 17px sans-serif';
+    ctx.fillText('PDF HD  •  EDITION 2026', c.width / 2, 598);
 
     const tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
 
-  function makePrintedPdfSheetTexture(variant) {
+  // Procedural Printed PDF Sheet Texture (Real Page Look with Charts & Text Lines)
+  function makePdfPageTexture(badgeText, headingText, isChart) {
     const c = document.createElement('canvas');
-    c.width = 384;
-    c.height = 512;
+    c.width = 400;
+    c.height = 540;
     const ctx = c.getContext('2d');
 
-    const dark = variant % 2 === 1;
-    ctx.fillStyle = dark ? '#161411' : '#f4efe5';
-    ctx.fillRect(0, 0, 384, 512);
+    ctx.fillStyle = '#f4efe5';
+    ctx.fillRect(0, 0, c.width, c.height);
 
-    ctx.strokeStyle = dark ? 'rgba(212,170,99,0.5)' : 'rgba(182,137,62,0.45)';
+    ctx.strokeStyle = 'rgba(22, 20, 18, 0.12)';
     ctx.lineWidth = 2;
-    ctx.strokeRect(18, 18, 348, 476);
+    ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
 
-    ctx.fillStyle = '#c99b4d';
+    ctx.fillStyle = '#b4863a';
     ctx.font = '700 14px sans-serif';
-    const labels = ['CHAPITRE 01 • STRATÉGIE', 'CAHIER • CHECKLIST', 'SYSTÈME FINANCES', 'MODÈLE CONTRAT PDF'];
-    ctx.fillText(labels[variant % labels.length], 34, 56);
+    ctx.fillText(badgeText, 38, 56);
 
-    ctx.fillStyle = dark ? '#f4efe5' : '#161411';
-    ctx.font = '700 24px Georgia, serif';
-    const titles = ['Architecture\nDigitale', 'Plan d\'Action\n& Métriques', 'Trésorerie\n& Revenus', 'Licence &\nConformité'];
-    titles[variant % titles.length].split('\n').forEach((ln, i) => ctx.fillText(ln, 34, 102 + i * 30));
+    ctx.fillStyle = '#161412';
+    ctx.font = '700 26px Georgia, serif';
+    ctx.fillText(headingText, 38, 96);
 
-    // Clean chart / checklist illustration
-    if (variant % 2 === 0) {
-      for (let i = 0; i < 4; i++) {
-        ctx.strokeStyle = '#c99b4d';
-        ctx.strokeRect(36, 178 + i * 40, 14, 14);
-        ctx.fillStyle = dark ? 'rgba(244,239,229,0.32)' : 'rgba(22,20,17,0.22)';
-        ctx.fillRect(64, 181 + i * 40, 260 - i * 24, 9);
-      }
-      // Subtle bar graphic
-      const bars = [48, 86, 68, 112, 94];
-      bars.forEach((h, i) => {
-        ctx.fillStyle = i === 3 ? '#d4aa63' : 'rgba(212,170,99,0.35)';
-        ctx.fillRect(40 + i * 56, 445 - h, 34, h);
+    ctx.fillStyle = '#d4aa63';
+    ctx.fillRect(38, 114, 56, 3);
+
+    if (isChart) {
+      // Minimalist financial bar chart
+      ctx.fillStyle = '#e7dfd0';
+      ctx.fillRect(38, 144, 324, 150);
+      const heights = [58, 92, 74, 118, 104, 128];
+      heights.forEach((hVal, i) => {
+        ctx.fillStyle = i === 5 ? '#b4863a' : '#2a2621';
+        ctx.fillRect(58 + i * 48, 276 - hVal, 28, hVal);
       });
     } else {
-      ctx.fillStyle = 'rgba(244,239,229,0.22)';
-      for (let r = 0; r < 6; r++) {
-        ctx.fillRect(34, 180 + r * 36, r === 5 ? 180 : 300, 10);
+      // Editorial structured paragraphs
+      ctx.fillStyle = '#332f29';
+      for (let i = 0; i < 6; i++) {
+        const w = i === 5 ? 210 : 320;
+        ctx.fillRect(38, 148 + i * 22, w, 7);
       }
-      ctx.strokeStyle = 'rgba(212,170,99,0.4)';
-      ctx.strokeRect(34, 405, 310, 56);
     }
+
+    // Lower checklist block
+    ctx.fillStyle = '#221f1b';
+    for (let r = 0; r < 4; r++) {
+      ctx.fillStyle = '#b4863a';
+      ctx.fillRect(38, 332 + r * 36, 12, 12);
+      ctx.fillStyle = '#3d3831';
+      ctx.fillRect(62, 335 + r * 36, 260 - r * 24, 7);
+    }
+
+    ctx.fillStyle = '#8b8377';
+    ctx.font = '600 12px sans-serif';
+    ctx.fillText('NEXIS.PDF  •  LICENCE NOMINATIVE', 38, 496);
 
     const tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
 
-  function makeTabletPdfDashboardTexture() {
+  // Procedural Frosted Dark-Glass UI / Notion Board Texture (Zero Video!)
+  function makeGlassCardTexture(tag, title, mode) {
     const c = document.createElement('canvas');
-    c.width = 440;
-    c.height = 560;
+    c.width = 480;
+    c.height = 360;
     const ctx = c.getContext('2d');
 
-    ctx.fillStyle = '#0f0e0c';
-    ctx.fillRect(0, 0, 440, 560);
+    ctx.fillStyle = '#12100e';
+    ctx.fillRect(0, 0, c.width, c.height);
+
     ctx.strokeStyle = 'rgba(212, 170, 99, 0.45)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(16, 16, 408, 528);
+    ctx.lineWidth = 3;
+    ctx.strokeRect(14, 14, c.width - 28, c.height - 28);
 
     ctx.fillStyle = '#d4aa63';
-    ctx.font = '700 17px sans-serif';
-    ctx.fillText('NEXIS  •  PDF & TEMPLATES', 36, 56);
+    ctx.font = '700 16px sans-serif';
+    ctx.fillText(tag, 36, 52);
 
-    // Top document preview panel
-    ctx.fillStyle = '#f4efe5';
-    ctx.fillRect(36, 82, 174, 210);
-    ctx.fillStyle = '#161411';
-    ctx.font = '700 18px Georgia, serif';
-    ctx.fillText('GUIDE', 52, 128);
-    ctx.fillText('2026', 52, 152);
-    ctx.fillStyle = '#b6893e';
-    ctx.fillRect(52, 168, 42, 3);
-    ctx.fillStyle = 'rgba(22,20,17,0.28)';
-    ctx.fillRect(52, 190, 120, 7);
-    ctx.fillRect(52, 206, 98, 7);
+    ctx.fillStyle = '#f4efe6';
+    ctx.font = '700 26px Georgia, serif';
+    ctx.fillText(title, 36, 88);
 
-    // Right Notion/Finance cards
-    ctx.fillStyle = '#1c1915';
-    ctx.fillRect(226, 82, 178, 96);
-    ctx.fillRect(226, 194, 178, 98);
-    ctx.fillStyle = '#d4aa63';
-    ctx.font = '700 13px sans-serif';
-    ctx.fillText('CAHIER NOTION', 242, 114);
-    ctx.fillText('CHECKLIST PRO', 242, 226);
-    ctx.fillStyle = 'rgba(244,239,230,0.45)';
-    ctx.fillRect(242, 132, 120, 8);
-    ctx.fillRect(242, 148, 90, 8);
-    ctx.fillRect(242, 244, 130, 8);
-    ctx.fillRect(242, 260, 96, 8);
+    if (mode === 'notion') {
+      // Structured Kanban / Grid columns
+      for (let col = 0; col < 3; col++) {
+        const x = 36 + col * 140;
+        ctx.fillStyle = '#1c1916';
+        ctx.fillRect(x, 118, 126, 200);
+        ctx.fillStyle = '#d4aa63';
+        ctx.fillRect(x + 12, 134, 62, 6);
+        for (let card = 0; card < 3; card++) {
+          ctx.fillStyle = '#27231e';
+          ctx.fillRect(x + 10, 156 + card * 48, 106, 36);
+          ctx.fillStyle = 'rgba(244,239,230,0.45)';
+          ctx.fillRect(x + 18, 170 + card * 48, 72, 5);
+        }
+      }
+    } else if (mode === 'finance') {
+      // Clean KPI Metrics + Analytics Bars
+      for (let k = 0; k < 2; k++) {
+        ctx.fillStyle = '#1c1916';
+        ctx.fillRect(36 + k * 210, 118, 194, 72);
+        ctx.fillStyle = '#d4aa63';
+        ctx.font = '700 24px Georgia, serif';
+        ctx.fillText(k === 0 ? '+148 %' : 'PDF + KIT', 54 + k * 210, 162);
+      }
+      ctx.fillStyle = '#1c1916';
+      ctx.fillRect(36, 208, 404, 112);
+      const bars = [38, 62, 50, 78, 68, 86, 94];
+      bars.forEach((b, i) => {
+        ctx.fillStyle = i >= 5 ? '#d4aa63' : '#3a342c';
+        ctx.fillRect(58 + i * 52, 304 - b, 30, b);
+      });
+    } else {
+      // UI Component Grid (Figma / Code Kit)
+      ctx.fillStyle = '#1c1916';
+      ctx.fillRect(36, 118, 190, 200);
+      ctx.fillStyle = '#d4aa63';
+      ctx.fillRect(54, 140, 154, 76);
+      ctx.fillStyle = '#2a251f';
+      ctx.fillRect(54, 232, 154, 22);
+      ctx.fillRect(54, 266, 108, 22);
 
-    // Bottom analytics bars
-    ctx.fillStyle = '#171411';
-    ctx.fillRect(36, 316, 368, 196);
-    const heights = [62, 92, 74, 124, 108, 140];
-    heights.forEach((h, i) => {
-      ctx.fillStyle = i >= 4 ? '#d4aa63' : 'rgba(212,170,99,0.34)';
-      ctx.fillRect(58 + i * 54, 488 - h, 32, h);
-    });
+      ctx.fillStyle = '#1c1916';
+      ctx.fillRect(246, 118, 194, 92);
+      ctx.fillRect(246, 226, 194, 92);
+      ctx.fillStyle = '#f4efe6';
+      ctx.globalAlpha = 0.55;
+      ctx.fillRect(266, 148, 120, 8);
+      ctx.fillRect(266, 168, 90, 8);
+      ctx.fillRect(266, 256, 134, 8);
+      ctx.fillRect(266, 276, 80, 8);
+      ctx.globalAlpha = 1;
+    }
 
     const tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
 
-  // Build Gently Curved Page Geometry (Supple Parchment Look!)
-  function createCurvedPageGeometry(w, h, curveAmount) {
-    const geo = new THREE.PlaneGeometry(w, h, 14, 2);
-    const pos = geo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i);
-      const norm = (x + w / 2) / w; // 0 at spine -> 1 at outer edge
-      const z = Math.sin(norm * Math.PI) * curveAmount;
-      pos.setZ(i, z);
+  // Helper: Build a Realistic Layered Hardcover Book with Fanned Ivory Pages
+  function createRealisticBook(coverTex, spineMat, backMat, width, height, depth) {
+    const g = new THREE.Group();
+    const coverMat = new THREE.MeshStandardMaterial({
+      map: coverTex,
+      roughness: 0.42,
+      metalness: 0.18,
+      bumpMap: linenBump,
+      bumpScale: 0.01
+    });
+
+    // Back & Front Covers
+    const coverThick = 0.032;
+    const frontCover = new THREE.Mesh(new THREE.BoxGeometry(width, height, coverThick), [
+      goldMat, spineMat, goldMat, goldMat, coverMat, ivoryPaperMat
+    ]);
+    frontCover.position.z = depth / 2 - coverThick / 2;
+    g.add(frontCover);
+
+    const backCover = new THREE.Mesh(new THREE.BoxGeometry(width, height, coverThick), backMat);
+    backCover.position.z = -depth / 2 + coverThick / 2;
+    g.add(backCover);
+
+    // Rounded Spine
+    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.045, height, depth), spineMat);
+    spine.position.x = -width / 2 + 0.01;
+    g.add(spine);
+
+    // Multi-layered stepped page block (authentic paper edge depth!)
+    const sheetCount = 5;
+    for (let s = 0; s < sheetCount; s++) {
+      const t = (s / (sheetCount - 1)) - 0.5;
+      const sheet = new THREE.Mesh(
+        new THREE.BoxGeometry(width - 0.07, height - 0.08, (depth - coverThick * 2) / sheetCount * 0.92),
+        ivoryPaperMat
+      );
+      sheet.position.set(0.02 + Math.abs(t) * 0.012, 0, t * (depth - coverThick * 2.3));
+      g.add(sheet);
     }
-    geo.computeVertexNormals();
-    return geo;
+
+    return g;
   }
 
-  // Reusable Sculptural Book Builder (with overhang covers + spine + page block)
-  function buildSculpturalBook(coverTex, backMat, width, height, thickness) {
-    const book = new THREE.Group();
-    const coverMat = new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.36, metalness: 0.2 });
-
-    // Inner ivory page block (slightly recessed inside hardcover lip)
-    const block = new THREE.Mesh(
-      new THREE.BoxGeometry(width - 0.08, height - 0.08, thickness - 0.05),
-      pageBlockMat
-    );
-    block.position.x = 0.02;
-    book.add(block);
-
-    // Front cover board
-    const front = new THREE.Mesh(
-      new THREE.BoxGeometry(width, height, 0.03),
-      [goldMat, goldMat, goldMat, goldMat, coverMat, backMat]
-    );
-    front.position.z = thickness / 2;
-    book.add(front);
-
-    // Back cover board
-    const back = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.03), backMat);
-    back.position.z = -thickness / 2;
-    book.add(back);
-
-    // Spine
-    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.05, height, thickness + 0.03), goldMat);
-    spine.position.x = -width / 2;
-    book.add(spine);
-
-    return book;
-  }
-
-  // ============================================================
-  // 3 EXPRESSIVE NON-VIDEO 3D EXHIBITS (01, 02, 03)
-  // ============================================================
+  // Build 3 Expressive Non-Video Digital Product Exhibits
   const productRoot = new THREE.Group();
   scene.add(productRoot);
 
-  // Exhibit 01: Coffret Intégral (Sculptural Matte-Black Book + Hovering PDF/Notion Tablet + Bookmark)
-  let exhibit01Book, exhibit01Tab;
+  const pageTex1 = makePdfPageTexture('CHAPITRE 01 • PDF', 'Architecture Digitale', false);
+  const pageTex2 = makePdfPageTexture('CHAPITRE 04 • ANALYSE', 'Croissance & Ventes', true);
+  const pageMat1 = new THREE.MeshStandardMaterial({ map: pageTex1, roughness: 0.65, side: THREE.DoubleSide });
+  const pageMat2 = new THREE.MeshStandardMaterial({ map: pageTex2, roughness: 0.65, side: THREE.DoubleSide });
+
+  // Exhibit 01: Coffret Digital Complet (Hardcover Book + Fanned PDF Sheets + Floating Notion/UI Glass Cards)
   function buildExhibit01() {
     const group = new THREE.Group();
-    const tex = makeBookCoverTexture('#12100e', '#f4efe6', '#d4aa63', 'NEXIS', ['DIGITAL', 'EMPIRE'], 'LIVRES PDF & SYSTÈMES');
-    exhibit01Book = buildSculpturalBook(tex, obsidianBoardMat, 1.46, 1.98, 0.26);
-    exhibit01Book.position.set(-0.42, 0.04, 0.16);
-    exhibit01Book.rotation.set(0.08, 0.34, -0.04);
-    group.add(exhibit01Book);
 
-    const tabScreenMat = new THREE.MeshStandardMaterial({
-      map: makeTabletPdfDashboardTexture(),
-      roughness: 0.16,
-      metalness: 0.18,
-      emissive: 0x1e160b,
-      emissiveIntensity: 0.32
-    });
-    exhibit01Tab = new THREE.Mesh(
-      new THREE.BoxGeometry(1.22, 1.6, 0.065),
-      [goldMat, goldMat, goldMat, goldMat, tabScreenMat, obsidianBoardMat]
-    );
-    exhibit01Tab.position.set(0.72, -0.06, -0.2);
-    exhibit01Tab.rotation.set(-0.06, -0.3, 0.04);
-    group.add(exhibit01Tab);
+    const bookTex = makeBookCoverTexture('#12100e', '#f4efe6', '#d4aa63', 'NEXIS', 'DIGITAL\nEMPIRE', 'LIVRES PDF • KITS • UI');
+    const book = createRealisticBook(bookTex, goldMat, darkLinenMat, 1.46, 1.96, 0.28);
+    book.position.set(-0.46, 0.04, 0.14);
+    book.rotation.set(0.08, 0.34, -0.04);
+    group.add(book);
+
+    // Fanned printed PDF pages floating gracefully next to book
+    const fanPage = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.28), pageMat2);
+    fanPage.position.set(0.18, 0.28, -0.18);
+    fanPage.rotation.set(-0.04, 0.14, -0.08);
+    group.add(fanPage);
+
+    // Floating Frosted Glass Notion Board
+    const notionTex = makeGlassCardTexture('NOTION • 80 TEMPLATES', 'Système Opérationnel', 'notion');
+    const notionMat = new THREE.MeshStandardMaterial({ map: notionTex, roughness: 0.18, metalness: 0.22, emissive: 0x1c150b, emissiveIntensity: 0.28 });
+    const notionCard = new THREE.Mesh(new THREE.BoxGeometry(1.38, 1.02, 0.05), [
+      goldMat, goldMat, goldMat, goldMat, notionMat, darkLinenMat
+    ]);
+    notionCard.position.set(0.76, -0.22, 0.22);
+    notionCard.rotation.set(-0.08, -0.32, 0.04);
+    group.add(notionCard);
 
     return group;
   }
 
-  // Exhibit 02: Sculptural Half-Open Editorial Book with Fanning Curved Printed Pages!
-  let exhibit02FrontPivot;
-  const exhibit02FanPages = [];
+  // Exhibit 02: Livre & Manuel PDF (Museum Ivory Hardcover on Obsidian Pedestal + Fanned Pages)
   function buildExhibit02() {
     const group = new THREE.Group();
-    const tex = makeBookCoverTexture('#f2ebde', '#161412', '#b6893e', 'NEXIS PRESS', ['MANUEL', 'DIGITAL'], '140 PAGES • EDITION PRO');
-    const coverMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.38, metalness: 0.12 });
 
-    const w = 1.48, h = 1.98;
+    // Dark obsidian circular pedestal
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.1, 48), darkLinenMat);
+    plinth.position.set(0, -1.16, 0);
+    group.add(plinth);
+    const plinthRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.014, 12, 64), goldMat);
+    plinthRing.rotation.x = Math.PI / 2;
+    plinthRing.position.set(0, -1.11, 0);
+    group.add(plinthRing);
 
-    // Back cover & back page block anchored on left spine
-    const backCover = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.04), ivoryBoardMat);
-    backCover.position.set(0, 0, -0.14);
-    group.add(backCover);
+    const bookTex = makeBookCoverTexture('#f2ebde', '#161412', '#b4863a', 'NEXIS ÉDITIONS', 'MANUEL\nBUSINESS', '140 PAGES • FORMAT PDF');
+    const book = createRealisticBook(bookTex, goldMat, ivoryPaperMat, 1.54, 2.08, 0.3);
+    book.position.set(-0.1, -0.03, 0.16);
+    book.rotation.set(0.05, -0.28, 0.02);
+    group.add(book);
 
-    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.08, h, 0.28), goldMat);
-    spine.position.set(-w / 2, 0, 0);
-    group.add(spine);
+    // 2 Printed PDF sample pages fanned gracefully behind the book
+    const p1 = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.56), pageMat1);
+    p1.position.set(0.62, 0.1, -0.15);
+    p1.rotation.set(0.02, -0.45, -0.08);
+    group.add(p1);
 
-    // 6 Curved Printed Pages hinged at spine (-w/2) so they fan open cleanly!
-    const curvedGeo = createCurvedPageGeometry(w - 0.08, h - 0.08, 0.09);
-    for (let i = 0; i < 6; i++) {
-      const pivot = new THREE.Group();
-      pivot.position.set(-w / 2 + 0.02, 0, -0.1 + i * 0.035);
-      const pTex = makePrintedPdfSheetTexture(i);
-      const pMat = new THREE.MeshStandardMaterial({ map: pTex, side: THREE.DoubleSide, roughness: 0.72 });
-      const sheet = new THREE.Mesh(curvedGeo, pMat);
-      sheet.position.x = (w - 0.08) / 2;
-      pivot.add(sheet);
-      group.add(pivot);
-      exhibit02FanPages.push({ pivot, baseAngle: -0.06 - i * 0.09 });
-    }
+    const p2 = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 1.46), pageMat2);
+    p2.position.set(-0.68, 0.05, -0.26);
+    p2.rotation.set(0.04, 0.38, 0.1);
+    group.add(p2);
 
-    // Hinged Front Cover that opens gracefully!
-    exhibit02FrontPivot = new THREE.Group();
-    exhibit02FrontPivot.position.set(-w / 2, 0, 0.12);
-    const frontCover = new THREE.Mesh(
-      new THREE.BoxGeometry(w, h, 0.035),
-      [goldMat, goldMat, goldMat, goldMat, coverMat, ivoryBoardMat]
-    );
-    frontCover.position.x = w / 2;
-    exhibit02FrontPivot.add(frontCover);
-    exhibit02FrontPivot.rotation.y = -0.68;
-    group.add(exhibit02FrontPivot);
-
-    group.position.set(-0.08, 0.02, 0);
-    group.rotation.set(0.12, -0.32, 0.02);
     return group;
   }
 
-  // Exhibit 03: Architectural Cascading Stack of 4 Digital Template & System Cards (Replaces Video Laptop!)
-  const exhibit03Cards = [];
+  // Exhibit 03: Systèmes Notion, Excel & Kits UI (3 Stepped Isometric Glass Boards — Zero Video!)
   function buildExhibit03() {
     const group = new THREE.Group();
-    for (let i = 0; i < 4; i++) {
-      const tex = makePrintedPdfSheetTexture(i);
-      const faceMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.34, metalness: 0.15 });
-      const card = new THREE.Mesh(
-        new THREE.BoxGeometry(1.42, 1.84, 0.045),
-        [goldMat, goldMat, goldMat, goldMat, faceMat, obsidianBoardMat]
-      );
-      const offsetX = (i - 1.5) * 0.38;
-      const offsetY = (1.5 - i) * 0.14;
-      const offsetZ = (1.5 - i) * -0.26;
-      card.position.set(offsetX, offsetY, offsetZ);
-      card.rotation.y = -0.24 + i * 0.05;
-      group.add(card);
-      exhibit03Cards.push({ card, baseX: offsetX, baseY: offsetY, baseZ: offsetZ, idx: i });
-    }
+
+    const boards = [
+      { tex: makeGlassCardTexture('NOTION • EXCEL', 'Pilotage Financier', 'finance'), pos: [-0.45, 0.36, -0.28], rot: [0.08, 0.24, -0.03] },
+      { tex: makeGlassCardTexture('FIGMA • HTML / CSS', 'Architecture UI Kit', 'ui'), pos: [0.35, -0.02, 0.05], rot: [0.04, -0.22, 0.02] },
+      { tex: makeGlassCardTexture('WORKSPACE • 80 MODÈLES', 'Pack Productivité', 'notion'), pos: [-0.15, -0.42, 0.36], rot: [-0.06, 0.15, 0] }
+    ];
+
+    boards.forEach((b) => {
+      const faceMat = new THREE.MeshStandardMaterial({ map: b.tex, roughness: 0.16, metalness: 0.24, emissive: 0x1a140a, emissiveIntensity: 0.32 });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(1.68, 1.24, 0.045), [
+        goldMat, goldMat, goldMat, goldMat, faceMat, darkLinenMat
+      ]);
+      mesh.position.set(...b.pos);
+      mesh.rotation.set(...b.rot);
+      group.add(mesh);
+    });
+
     return group;
   }
 
   const exhibits = [buildExhibit01(), buildExhibit02(), buildExhibit03()];
-  exhibits.forEach((ex, i) => { ex.visible = i === 0; productRoot.add(ex); });
+  exhibits.forEach((ex, i) => {
+    ex.visible = i === 0;
+    productRoot.add(ex);
+  });
 
-  // ============================================================
-  // ORBITING CURVED PRINTED PDF PAGES & AMBER SPHERES
-  // ============================================================
+  // Orbiting Elements: Printed Curved PDF Sheets + Amber Crystals + Gold Rings
   const orbitGroup = new THREE.Group();
   scene.add(orbitGroup);
 
-  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.01, 14, 110), goldMat);
-  ring1.rotation.set(1.18, 0.36, 0);
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.011, 12, 96), goldMat);
+  ring1.rotation.set(1.18, 0.32, 0);
   orbitGroup.add(ring1);
 
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.008, 14, 110), goldMat);
-  ring2.rotation.set(-0.92, 0.58, 0.32);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.008, 12, 96), goldMat);
+  ring2.rotation.set(-0.88, 0.58, 0.28);
   orbitGroup.add(ring2);
 
-  const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(0.4, 36, 36), amberGlassMat);
+  const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(0.4, 32, 32), amberCrystalMat);
   orbitGroup.add(coreMesh);
 
-  const orbitPages = [];
-  const curvedOrbitGeo = createCurvedPageGeometry(0.56, 0.74, 0.065);
-  const pageTextures = [0, 1, 2, 3].map((v) => makePrintedPdfSheetTexture(v));
+  const fragments = [];
+  const orbitPageGeo = new THREE.PlaneGeometry(0.52, 0.7);
+  const sphereGeo = new THREE.SphereGeometry(0.13, 24, 24);
+  const crystalGeo = new THREE.OctahedronGeometry(0.15, 0);
 
-  for (let i = 0; i < 10; i++) {
-    const mat = new THREE.MeshStandardMaterial({
-      map: pageTextures[i % pageTextures.length],
-      side: THREE.DoubleSide,
-      roughness: 0.65,
-      metalness: 0.08
-    });
-    const mesh = new THREE.Mesh(curvedOrbitGeo, mat);
-    orbitPages.push({
+  for (let i = 0; i < 18; i++) {
+    let mesh;
+    if (i % 3 === 0) {
+      mesh = new THREE.Mesh(orbitPageGeo, i % 6 === 0 ? pageMat1 : pageMat2);
+    } else if (i % 3 === 1) {
+      mesh = new THREE.Mesh(sphereGeo, amberCrystalMat);
+      const s = 0.65 + (i % 4) * 0.25;
+      mesh.scale.set(s, s, s);
+    } else {
+      mesh = new THREE.Mesh(crystalGeo, goldMat);
+    }
+
+    fragments.push({
       mesh,
-      baseAngle: (i / 10) * Math.PI * 2,
-      radius: 1.5 + (i % 3) * 0.42,
-      yOff: ((i % 5) - 2) * 0.36,
-      speed: 0.34 + (i % 3) * 0.12,
-      tiltZ: (Math.random() - 0.5) * 0.5,
-      tiltX: (Math.random() - 0.5) * 0.5
+      baseAngle: (i / 18) * Math.PI * 2,
+      radius: 1.52 + (i % 3) * 0.44,
+      yOff: ((i % 5) - 2) * 0.38,
+      speed: 0.34 + (i % 4) * 0.11,
+      spinX: (Math.random() - 0.5) * 1.0,
+      spinY: (Math.random() - 0.5) * 1.0
     });
     orbitGroup.add(mesh);
   }
 
-  // Smooth Amber Glass Droplet Orbs (No low-poly octahedrons!)
-  const orbitOrbs = [];
-  const orbGeo = new THREE.SphereGeometry(0.13, 28, 28);
-  for (let i = 0; i < 8; i++) {
-    const mesh = new THREE.Mesh(orbGeo, amberGlassMat);
-    const s = 0.55 + (i % 3) * 0.35;
-    mesh.scale.setScalar(s);
-    orbitOrbs.push({
-      mesh,
-      baseScale: s,
-      baseAngle: (i / 8) * Math.PI * 2 + 0.3,
-      radius: 1.35 + (i % 2) * 0.55,
-      yOff: ((i % 4) - 1.5) * 0.44,
-      speed: 0.45 + (i % 3) * 0.14
-    });
-    orbitGroup.add(mesh);
-  }
-
-  // Subtle Ambient Golden Dust Motes
-  const moteCount = 95;
+  // Ambient Golden Dust Motes
+  const moteCount = 85;
   const motePos = new Float32Array(moteCount * 3);
   for (let i = 0; i < moteCount; i++) {
-    motePos[i * 3] = (Math.random() - 0.5) * 8.5;
+    motePos[i * 3] = (Math.random() - 0.5) * 8;
     motePos[i * 3 + 1] = (Math.random() - 0.5) * 6;
     motePos[i * 3 + 2] = (Math.random() - 0.5) * 5;
   }
   const moteGeo = new THREE.BufferGeometry();
   moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
-  const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ color: 0xe6be78, size: 0.032, transparent: true, opacity: 0.55 }));
+  const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ color: 0xe6be78, size: 0.034, transparent: true, opacity: 0.55 }));
   scene.add(motes);
 
-  // Animation & Interaction State
+  // Interactive State (Opening Orbit -> Smooth Binding Assembly + Drag/Hover Rotation)
   let assemblyProgress = reducedMotion ? 1 : 0;
   let targetAssembly = 1;
   let startTime = performance.now();
   let autoCycleDone = false;
-  let pointerX = 0, pointerY = 0;
-  let hoverBoost = 0, targetHover = 0;
+
+  let pointerX = 0;
+  let pointerY = 0;
+  let dragYaw = 0;
+  let isDragging = false;
+  let lastClientX = 0;
+
+  container.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    lastClientX = e.clientX;
+  });
+  window.addEventListener('pointerup', () => { isDragging = false; });
 
   container.addEventListener('mousemove', (e) => {
     const r = container.getBoundingClientRect();
     pointerX = ((e.clientX - r.left) / r.width - 0.5) * 2;
     pointerY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    if (isDragging) {
+      dragYaw += (e.clientX - lastClientX) * 0.008;
+      lastClientX = e.clientX;
+    }
   });
 
   container.addEventListener('mouseenter', () => {
-    targetHover = 1;
-    if (!reducedMotion && autoCycleDone && assemblyProgress > 0.92) {
-      // Gentle artistic micro-pulse on mouse entry
-      assemblyProgress = 0.62;
+    if (!reducedMotion && autoCycleDone) {
+      assemblyProgress = 0.28;
+      targetAssembly = 1;
     }
   });
 
   container.addEventListener('mouseleave', () => {
-    targetHover = 0;
     pointerX = 0;
     pointerY = 0;
   });
@@ -530,6 +530,7 @@
   window.nexisHero3D = {
     setExhibit(idx) {
       exhibits.forEach((ex, i) => { ex.visible = i === idx; });
+      dragYaw = 0;
       if (!reducedMotion) {
         assemblyProgress = 0;
         targetAssembly = 1;
@@ -537,6 +538,7 @@
     },
     replay() {
       if (reducedMotion) return;
+      dragYaw = 0;
       assemblyProgress = 0;
       targetAssembly = 1;
       startTime = performance.now();
@@ -544,7 +546,9 @@
     }
   };
 
-  const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  function easeOutCubic(x) {
+    return 1 - Math.pow(1 - x, 3);
+  }
 
   let lastFrame = performance.now();
 
@@ -554,7 +558,7 @@
     const elapsed = (now - startTime) / 1000;
 
     if (!reducedMotion && !autoCycleDone) {
-      if (elapsed < 1.55) {
+      if (elapsed < 1.35) {
         assemblyProgress = 0;
       } else {
         autoCycleDone = true;
@@ -562,88 +566,50 @@
     }
 
     if (autoCycleDone || reducedMotion) {
-      assemblyProgress += (targetAssembly - assemblyProgress) * Math.min(1, dt * 1.9);
+      assemblyProgress += (targetAssembly - assemblyProgress) * Math.min(1, dt * 2.2);
     }
 
-    hoverBoost += (targetHover - hoverBoost) * Math.min(1, dt * 4.5);
+    const p = easeOutCubic(Math.max(0, Math.min(1, assemblyProgress)));
 
-    const p = easeInOutCubic(Math.max(0, Math.min(1, assemblyProgress)));
-
-    // 3D Product Reveal & Hover Expression
     const prodScale = 0.14 + p * 0.86;
     productRoot.scale.setScalar(prodScale);
-    productRoot.visible = p > 0.06;
+    productRoot.visible = p > 0.08;
 
-    const targetRotY = pointerX * 0.48 + Math.sin(elapsed * 0.65) * 0.12;
-    const targetRotX = pointerY * 0.25 + Math.cos(elapsed * 0.55) * 0.05;
-    productRoot.rotation.y += (targetRotY - productRoot.rotation.y) * Math.min(1, dt * 5);
-    productRoot.rotation.x += (targetRotX - productRoot.rotation.x) * Math.min(1, dt * 5);
+    const targetRotY = dragYaw + pointerX * 0.42 + Math.sin(elapsed * 0.65) * 0.14;
+    const targetRotX = pointerY * 0.26 + Math.cos(elapsed * 0.5) * 0.05;
+    productRoot.rotation.y += (targetRotY - productRoot.rotation.y) * Math.min(1, dt * 5.2);
+    productRoot.rotation.x += (targetRotX - productRoot.rotation.x) * Math.min(1, dt * 5.2);
     productRoot.position.y = Math.sin(elapsed * 1.35) * 0.065;
 
-    // Expressive per-exhibit mouse reaction
-    if (exhibit01Book && exhibit01Tab) {
-      exhibit01Book.position.x = -0.42 - hoverBoost * 0.12;
-      exhibit01Tab.position.x = 0.72 + hoverBoost * 0.12;
-    }
-    if (exhibit02FrontPivot) {
-      // Fan open the 3D book & pages wider when mouse hovers!
-      exhibit02FrontPivot.rotation.y = -0.68 - hoverBoost * 0.42;
-      exhibit02FanPages.forEach((fp, i) => {
-        fp.pivot.rotation.y = fp.baseAngle - hoverBoost * (0.08 + i * 0.055);
-      });
-    }
-    if (exhibit03Cards.length) {
-      exhibit03Cards.forEach((c) => {
-        c.card.position.x = c.baseX * (1 + hoverBoost * 0.32);
-        c.card.position.z = c.baseZ * (1 + hoverBoost * 0.25);
-      });
-    }
-
-    // Dynamic Rim & Key Light tracking cursor
-    keyLight.position.x = 4.2 + pointerX * 3.8;
+    keyLight.position.x = 4.2 + pointerX * 3.5;
     keyLight.position.y = 5.2 - pointerY * 2.5;
-    floorHalo.material.opacity = 0.35 + p * 0.58;
 
-    // Orbiting Curved Pages & Amber Orbs spiraling smoothly inward
-    const spread = 1 - p * 0.94;
-    const fragScale = 1 - p * 0.88;
-    coreMesh.scale.setScalar(Math.max(0.01, (1 - p) * 1.15));
+    const spread = 1 - p * 0.92;
+    const fragScale = 1 - p * 0.85;
+    coreMesh.scale.setScalar(Math.max(0.01, (1 - p) * 1.2));
     coreMesh.visible = p < 0.94;
 
     ring1.rotation.z += dt * 0.24;
     ring2.rotation.z -= dt * 0.3;
-    ring1.scale.setScalar(1.04 - p * 0.08);
-    ring2.scale.setScalar(0.96 - p * 0.05);
+    ring1.scale.setScalar(1.0 + (1 - p) * 0.15 - p * 0.06);
+    ring2.scale.setScalar(0.95 + (1 - p) * 0.12);
 
-    for (const op of orbitPages) {
-      const a = op.baseAngle + elapsed * op.speed + p * 2.5;
-      const r = op.radius * spread;
-      op.mesh.position.set(
+    for (const f of fragments) {
+      const a = f.baseAngle + elapsed * f.speed + p * 2.5;
+      const r = f.radius * spread;
+      f.mesh.position.set(
         Math.cos(a) * r,
-        op.yOff * spread + Math.sin(elapsed * 1.5 + op.baseAngle) * 0.07,
+        f.yOff * spread + Math.sin(elapsed * 1.5 + f.baseAngle) * 0.08,
         Math.sin(a) * r
       );
-      op.mesh.rotation.y = -a + Math.PI / 2;
-      op.mesh.rotation.z = op.tiltZ * spread;
-      op.mesh.rotation.x = op.tiltX * spread;
-      op.mesh.scale.setScalar(Math.max(0.001, fragScale));
-      op.mesh.visible = p < 0.95;
+      f.mesh.rotation.x += dt * f.spinX;
+      f.mesh.rotation.y += dt * f.spinY;
+      f.mesh.scale.setScalar(Math.max(0.001, fragScale));
+      f.mesh.visible = p < 0.95;
     }
 
-    for (const orb of orbitOrbs) {
-      const a = orb.baseAngle + elapsed * orb.speed + p * 2.8;
-      const r = orb.radius * spread;
-      orb.mesh.position.set(
-        Math.cos(a) * r,
-        orb.yOff * spread + Math.cos(elapsed * 1.7 + orb.baseAngle) * 0.08,
-        Math.sin(a) * r
-      );
-      orb.mesh.scale.setScalar(Math.max(0.001, orb.baseScale * fragScale));
-      orb.mesh.visible = p < 0.95;
-    }
-
-    motes.rotation.y = elapsed * 0.035 + pointerX * 0.14;
-    motes.rotation.x = pointerY * 0.07;
+    motes.rotation.y = elapsed * 0.04 + pointerX * 0.15;
+    motes.rotation.x = pointerY * 0.08;
 
     renderer.render(scene, camera);
     requestAnimationFrame(animate);

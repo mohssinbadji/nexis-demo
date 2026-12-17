@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXIS — 01 / 02 / 03 / 04 / 05 / 06 / 07 / 08</title>
+  <title>NEXIS — 06</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -89,6 +89,11 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
+    .grid.single {
+      grid-template-columns: minmax(0, 520px);
+      justify-content: center;
+    }
+    [hidden] { display: none !important; }
     .option-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -191,12 +196,12 @@
   <main>
     <div class="container">
       <div class="intro">
-        <h1 data-i18n="title">01 / 02 / 03 / 04 / 05 / 06 / 07 / 08</h1>
-        <p data-i18n="sub">Choisissez l'une des huit propositions ci-dessous pour la consulter en direct.</p>
+        <h1 data-i18n="title">06</h1>
+        <p data-i18n="sub">Consultez la proposition ci-dessous en direct.</p>
       </div>
 
-      <div class="grid">
-        <a href="./1/" class="option-card">
+      <div class="grid single">
+        <a href="./1/" class="option-card" hidden>
           <div class="preview-box p-01">
             <div class="mini-nav">
               <span>NEXIS</span>
@@ -218,7 +223,7 @@
           </div>
         </a>
 
-        <a href="./2/" class="option-card">
+        <a href="./2/" class="option-card" hidden>
           <div class="preview-box p-02">
             <div class="mini-nav">
               <span>NEXIS</span>
@@ -243,7 +248,7 @@
           </div>
         </a>
 
-        <a href="./3/" class="option-card">
+        <a href="./3/" class="option-card" hidden>
           <div class="preview-box p-03">
             <div class="mini-nav" style="justify-content:center;gap:10px;">
               <span>NEXIS</span>
@@ -268,7 +273,7 @@
           </div>
         </a>
 
-        <a href="./4/" class="option-card">
+        <a href="./4/" class="option-card" hidden>
           <div class="preview-box p-04">
             <div class="mini-nav">
               <span>NEXIS</span>
@@ -293,7 +298,7 @@
           </div>
         </a>
 
-        <a href="./5/" class="option-card">
+        <a href="./5/" class="option-card" hidden>
           <div class="preview-box p-05">
             <div class="mini-nav">
               <span>NEXIS</span>
@@ -340,7 +345,7 @@
           </div>
         </a>
 
-        <a href="./7/" class="option-card">
+        <a href="./7/" class="option-card" hidden>
           <div class="preview-box p-06">
             <div class="mini-nav">
               <span>NEXIS • 3D</span>
@@ -364,7 +369,7 @@
           </div>
         </a>
 
-        <a href="./8/" class="option-card">
+        <a href="./8/" class="option-card" hidden>
           <div class="preview-box p-06">
             <div class="mini-nav">
               <span>NEXIS • 08</span>
@@ -400,8 +405,8 @@
   <script>
     const TXT = {
       fr: {
-        title: '01 / 02 / 03 / 04 / 05 / 06 / 07 / 08',
-        sub: 'Choisissez l\'une des huit propositions ci-dessous pour la consulter en direct.',
+        title: '06',
+        sub: 'Consultez la proposition ci-dessous en direct.',
         open_1: 'Ouvrir 01 →',
         open_2: 'Ouvrir 02 →',
         open_3: 'Ouvrir 03 →',
@@ -412,8 +417,8 @@
         open_8: 'Ouvrir 08 →'
       },
       en: {
-        title: '01 / 02 / 03 / 04 / 05 / 06 / 07 / 08',
-        sub: 'Select one of the eight storefronts below to preview it live.',
+        title: '06',
+        sub: 'Preview the selected storefront live below.',
         open_1: 'Open 01 →',
         open_2: 'Open 02 →',
         open_3: 'Open 03 →',
@@ -424,8 +429,8 @@
         open_8: 'Open 08 →'
       },
       ar: {
-        title: '01 / 02 / 03 / 04 / 05 / 06 / 07 / 08',
-        sub: 'اختر إحدى النسخ الثماني أدناه لمعاينتها مباشرة.',
+        title: '06',
+        sub: 'عاين النسخة المختارة أدناه مباشرة.',
         open_1: 'معاينة 01 ←',
         open_2: 'معاينة 02 ←',
         open_3: 'معاينة 03 ←',

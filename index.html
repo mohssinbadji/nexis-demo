@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXIS — 01 / 02 / 03 / 04 / 05</title>
+  <title>NEXIS — 01 / 02 / 03 / 04 / 05 / 06</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -120,6 +120,7 @@
     .p-03 { background: #111110; color: #f3efe6; border: 1px solid rgba(198, 164, 92, 0.35); }
     .p-04 { background: #0b1219; color: #f0f4f8; border: 1px solid rgba(217, 119, 54, 0.4); }
     .p-05 { background: #f8f7f4; color: #111315; border: 1px solid #d6d3cb; }
+    .p-06 { background: #080706; color: #f4efe6; border: 1px solid rgba(212, 170, 99, 0.45); }
 
     .mini-nav {
       display: flex;
@@ -190,8 +191,8 @@
   <main>
     <div class="container">
       <div class="intro">
-        <h1 data-i18n="title">01 / 02 / 03 / 04 / 05</h1>
-        <p data-i18n="sub">Choisissez l'une des cinq propositions ci-dessous pour la consulter en direct.</p>
+        <h1 data-i18n="title">01 / 02 / 03 / 04 / 05 / 06</h1>
+        <p data-i18n="sub">Choisissez l'une des six propositions ci-dessous pour la consulter en direct.</p>
       </div>
 
       <div class="grid">
@@ -314,6 +315,30 @@
             <span class="open-pill" data-i18n="open_5">Ouvrir 05 →</span>
           </div>
         </a>
+
+        <a href="./6/" class="option-card">
+          <div class="preview-box p-06">
+            <div class="mini-nav">
+              <span>NEXIS</span>
+              <div class="swatches">
+                <span style="background:#080706;"></span>
+                <span style="background:#f4efe6;"></span>
+                <span style="background:#d4aa63;"></span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div class="mini-lines"><i></i><i></i></div>
+              <div style="width:52px;height:52px;border-radius:50%;border:1px dashed rgba(212,170,99,0.55);display:grid;place-items:center;">
+                <div style="width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#f3d28e,#a57834);"></div>
+              </div>
+            </div>
+            <div class="mini-nav"><span>PDF • MP4 • KITS • PayPal</span><span>→</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="num">06</span>
+            <span class="open-pill" data-i18n="open_6">Ouvrir 06 →</span>
+          </div>
+        </a>
       </div>
     </div>
   </main>
@@ -327,31 +352,34 @@
   <script>
     const TXT = {
       fr: {
-        title: '01 / 02 / 03 / 04 / 05',
-        sub: 'Choisissez l\'une des cinq propositions ci-dessous pour la consulter en direct.',
+        title: '01 / 02 / 03 / 04 / 05 / 06',
+        sub: 'Choisissez l\'une des six propositions ci-dessous pour la consulter en direct.',
         open_1: 'Ouvrir 01 →',
         open_2: 'Ouvrir 02 →',
         open_3: 'Ouvrir 03 →',
         open_4: 'Ouvrir 04 →',
-        open_5: 'Ouvrir 05 →'
+        open_5: 'Ouvrir 05 →',
+        open_6: 'Ouvrir 06 →'
       },
       en: {
-        title: '01 / 02 / 03 / 04 / 05',
-        sub: 'Select one of the five storefronts below to preview it live.',
+        title: '01 / 02 / 03 / 04 / 05 / 06',
+        sub: 'Select one of the six storefronts below to preview it live.',
         open_1: 'Open 01 →',
         open_2: 'Open 02 →',
         open_3: 'Open 03 →',
         open_4: 'Open 04 →',
-        open_5: 'Open 05 →'
+        open_5: 'Open 05 →',
+        open_6: 'Open 06 →'
       },
       ar: {
-        title: '01 / 02 / 03 / 04 / 05',
-        sub: 'اختر إحدى النسخ الخمس أدناه لمعاينتها مباشرة.',
+        title: '01 / 02 / 03 / 04 / 05 / 06',
+        sub: 'اختر إحدى النسخ الست أدناه لمعاينتها مباشرة.',
         open_1: 'معاينة 01 ←',
         open_2: 'معاينة 02 ←',
         open_3: 'معاينة 03 ←',
         open_4: 'معاينة 04 ←',
-        open_5: 'معاينة 05 ←'
+        open_5: 'معاينة 05 ←',
+        open_6: 'معاينة 06 ←'
       }
     };
     document.querySelectorAll('.lang-btn').forEach((btn) => {
